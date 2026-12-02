@@ -1,4 +1,3 @@
-
 /**
  * Rich Response types adapted from @sairidev/baileys.
  *
@@ -53,10 +52,7 @@ export type RichResponseTableItem = {
 	title?: string
 }
 
-export type RichResponseItem =
-	| RichResponseTextItem
-	| RichResponseCodeItem
-	| RichResponseTableItem
+export type RichResponseItem = RichResponseTextItem | RichResponseCodeItem | RichResponseTableItem
 
 export type RichResponseLinkSource = {
 	displayName?: string
@@ -84,9 +80,4 @@ export type RichResponseMessageContent = {
 	code?: string
 	links?: RichResponseLink[]
 	table?: string[][]
-} & (
-	| { richResponse: RichResponseItem[] }
-	| { code: string }
-	| { links: RichResponseLink[] }
-	| { table: string[][] }
-)
+} & ({ richResponse: RichResponseItem[] } | { code: string } | { links: RichResponseLink[] } | { table: string[][] })

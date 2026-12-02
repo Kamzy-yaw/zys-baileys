@@ -28,14 +28,7 @@ import type {
 	WATextMessage
 } from '../Types'
 import { WAMessageStatus, WAProto } from '../Types'
-import {
-	isJidGroup,
-	isJidNewsletter,
-	isJidStatusBroadcast,
-	isLidUser,
-	isPnUser,
-	jidNormalizedUser
-} from '../WABinary'
+import { isJidGroup, isJidNewsletter, isJidStatusBroadcast, isLidUser, isPnUser, jidNormalizedUser } from '../WABinary'
 import { sha256 } from './crypto'
 import { generateMessageIDV2, getKeyAuthor, unixTimestampSeconds } from './generics'
 import { prepareHtmlAppMessage } from './html-app'
@@ -432,8 +425,8 @@ export const generateWAMessageContent = async (
 			},
 			...(message.footer
 				? {
-					footer: { text: message.footer }
-				}
+						footer: { text: message.footer }
+					}
 				: {}),
 			nativeFlowMessage: {
 				buttons,
@@ -792,10 +785,7 @@ export const generateWAMessageFromContent = (
 
 	// Add device list metadata for private PN/LID messages
 	// when a message secret is present.
-	if (
-		message.messageContextInfo?.messageSecret &&
-		(isPnUser(jid) || isLidUser(jid))
-	) {
+	if (message.messageContextInfo?.messageSecret && (isPnUser(jid) || isLidUser(jid))) {
 		message.messageContextInfo.deviceListMetadata = {
 			recipientKeyHash: randomBytes(10),
 			recipientTimestamp: unixTimestampSeconds()
