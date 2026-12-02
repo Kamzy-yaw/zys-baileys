@@ -24,6 +24,7 @@ const DEFAULT_SESSION_DURATION_MS = 2 * 60 * 60 * 1000
  */
 export class VoipMusicSessionManager {
 	private active?: ActiveSession
+	private starting = false
 	private readonly maxDurationMs: number
 	private readonly defaultDurationMs: number
 	private readonly resolverOptions: MusicResolverOptions
@@ -130,25 +131,32 @@ export class VoipMusicSessionManager {
 		durationMs: number,
 		startCall: () => ReturnType<VoipClient['call']>
 	) {
-		if (this.active) {
+		if (this.active || this.starting) {
 			throw new Error(
-				'This WhatsApp socket already has an active music call for ' + this.active.target + '.'
+				this.active
+					? 'This WhatsApp socket already has an active music call for ' + this.active.target + '.'
+					: 'A music call is already being started for this WhatsApp socket.'
 			)
 		}
 
-		const call = await startCall()
-		const music = new MusicStreamSession(call, this.resolverOptions)
-		const active: ActiveSession = { target, call, music }
-		this.active = active
+		this.starting = true
+		try {
+			const call = await startCall()
+			const music = new MusicStreamSession(call, this.resolverOptions)
+			const active: ActiveSession = { target, call, music }
+			this.active = active
 
-		call.once('ended', () => this.clearSession(active))
-		active.timer = setTimeout(() => {
-			if (this.active === active) {
-				this.leave()
-			}
-		}, durationMs)
+			call.once('ended', () => this.clearSession(active))
+			active.timer = setTimeout(() => {
+				if (this.active === active) {
+					this.leave()
+				}
+			}, durationMs)
 
-		return music
+			return music
+		} finally {
+			this.starting = false
+		}
 	}
 
 	private requireActive() {
