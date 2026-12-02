@@ -62,12 +62,10 @@ import { USyncQuery, USyncUser } from '../WAUSync/'
 import { WebSocketClient } from './Client'
 import { executeWMexQuery } from './mex.js'
 
-/**
- * Connects to WA servers and performs:
- * - simple queries (no retry mechanism, wait for connection establishment)
- * - listen to messages and emit events
- * - query phone connection
- */
+/*
+    check if it's been a suspicious amount of time since the server responded with our last seen
+    it could be that the network is down
+*/
 
 export const makeSocket = (config: SocketConfig) => {
 	const {
@@ -95,6 +93,12 @@ export const makeSocket = (config: SocketConfig) => {
 		logger.warn(
 			{},
 			'⚠️ The printQRInTerminal option has been deprecated. You will no longer receive QR codes in the terminal automatically. Please listen to the connection.update event yourself and handle the QR your way. You can remove this message by removing this opttion. This message will be removed in a future version.'
+		)
+	}
+
+	if (browser[1].toLocaleLowerCase().includes('android')) {
+		logger.warn(
+			'⚠ Using the Android browser is experimental and may lead to unexpected behavior. Use at your own risk.'
 		)
 	}
 
@@ -693,9 +697,9 @@ export const makeSocket = (config: SocketConfig) => {
 
 			const diff = Date.now() - lastDateRecv.getTime()
 			/*
-				check if it's been a suspicious amount of time since the server responded with our last seen
-				it could be that the network is down
-			*/
+			check if it's been a suspicious amount of time since the server responded with our last seen
+			it could be that the network is down
+		*/
 			if (diff > keepAliveIntervalMs + 5000) {
 				void end(new Boom('Connection was lost', { statusCode: DisconnectReason.connectionLost }))
 			} else if (ws.isOpen) {
