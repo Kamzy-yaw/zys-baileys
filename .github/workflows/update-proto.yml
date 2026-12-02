@@ -42,7 +42,13 @@ jobs:
           echo "wa_js_url=$WA_JS_URL" >> $GITHUB_OUTPUT
 
       - name: GenerateStatics
-        run: yarn gen:protobuf
+        run: |
+          echo "===== WAProto.proto around line 1230 ====="
+          sed -n '1220,1240p' WAProto/WAProto.proto
+          echo "===== PROTO SYNTAX ====="
+          head -n 5 WAProto/WAProto.proto
+          echo "===== GENERATING ====="
+          yarn gen:protobuf
 
       - name: Update baileys-version.json
         run: |
