@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   update-proto:
@@ -15,7 +14,9 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/rich-response
 
       - name: Install Node
         uses: actions/setup-node@v3
@@ -56,15 +57,17 @@ jobs:
           WA_NUMBERS=$(echo $WA_VERSION | sed "s/\./, /g")
           echo -e "{\n\t\"version\": [$WA_NUMBERS]\n}" > src/Defaults/baileys-version.json
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v5
-        with:
-          commit-message: 'chore: updated proto/version to v${{steps.wa_proto_info.outputs.wa_version}}'
-          title: 'Whatsapp v${{steps.wa_proto_info.outputs.wa_version}} proto/version change'
-          branch: 'update-proto/stable'
-          delete-branch: true
-          labels: 'update-proto'
-          body: "Automated changes\nFound source JS URL: ${{steps.wa_proto_info.outputs.wa_js_url}}\nCurrent version: v${{steps.wa_proto_info.outputs.wa_version}}"
-          add-paths: |
-            WAProto/*
-            src/Defaults/baileys-version.json
+      - name: Commit and Push Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add WAProto/ src/Defaults/baileys-version.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: update WAProto to v${{ steps.wa_proto_info.outputs.wa_version }}"
+          git push origin HEAD:feature/rich-response
