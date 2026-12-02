@@ -11,3 +11,7 @@ export * from './WAUSync/index'
 export type WASocket = ReturnType<typeof makeWASocket>
 export { makeWASocket }
 export default makeWASocket
+
+export * from './VoIP/index.js'
+export * from './VoIP/music.js'
+export * from './VoIP/music-session-manager.js'

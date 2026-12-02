@@ -33,6 +33,7 @@ This fork explores additional messaging capabilities and custom message structur
 - **Rich Response** — Experimental structured WhatsApp messages with formatted content and code blocks.
 - **HTML App** — Experimental HTML-based interactive experiences.
 - **Native Flow** — Experimental support for interactive native-flow messages.
+- **VoIP Music Streaming** — Optional private/group calling and a music queue over an existing WhatsApp socket.
 - **Baileys Foundation** — Built on the Baileys codebase; check compatibility with the specific release and integrations you use.
 
 ## Documentation
