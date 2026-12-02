@@ -13,23 +13,23 @@ const extractAllExpressions = (node) => {
   if (exp) {
     expressions.push(exp);
   }
-  if(node?.expression?.arguments?.length) {
+  if (node?.expression?.arguments?.length) {
     for (const arg of node?.expression?.arguments) {
-      if(arg?.body?.body?.length){
-        for(const exp of arg?.body.body) {
+      if (arg?.body?.body?.length) {
+        for (const exp of arg?.body.body) {
           expressions.push(...extractAllExpressions(exp));
         }
       }
     }
   }
-  if(node?.body?.body?.length) {
+  if (node?.body?.body?.length) {
     for (const exp of node?.body?.body) {
-      if(exp.expression){
+      if (exp.expression) {
         expressions.push(...extractAllExpressions(exp.expression));
       }
     }
   }
-  
+
   if (node.expression?.expressions?.length) {
     for (const exp of node.expression?.expressions) {
       expressions.push(...extractAllExpressions(exp));
@@ -68,7 +68,7 @@ async function findAppModules() {
   let bootstrapQRURL = '';
   const clearString = serviceworker.replaceAll('/*BTDS*/', '');
   const URLScript = clearString.match(/(?<=importScripts\(["'])(.*?)(?=["']\);)/g);
-  bootstrapQRURL = new URL(URLScript[0].replaceAll("\\",'')).href;
+  bootstrapQRURL = new URL(URLScript[0].replaceAll("\\", '')).href;
 
   console.info('Found source JS URL:', bootstrapQRURL);
 
@@ -82,11 +82,11 @@ async function findAppModules() {
   );
 
   const qrModules = acorn.parse(patchedQrData).body;
-  
+
   const result = qrModules.filter((m) => {
     const expressions = extractAllExpressions(m);
     return expressions?.find(
-      (e) => { 
+      (e) => {
         return e?.left?.property?.name === 'internalSpec'
       }
     );
@@ -145,11 +145,11 @@ async function findAppModules() {
     walk.simple(mod, {
       AssignmentExpression(node) {
         const left = node.left;
-        if(
-            left.property?.name && 
-            left.property?.name !== 'internalSpec' && 
-            left.property?.name !== 'internalDefaults' &&
-            left.property?.name !== 'name'
+        if (
+          left.property?.name &&
+          left.property?.name !== 'internalSpec' &&
+          left.property?.name !== 'internalDefaults' &&
+          left.property?.name !== 'name'
         ) {
           assignments.push(left);
         }
@@ -185,9 +185,9 @@ async function findAppModules() {
       Property(node, anc) {
         const fatherNode = anc[anc.length - 3];
         const fatherFather = anc[anc.length - 4];
-        if(
-          fatherNode?.type === 'AssignmentExpression' && 
-          fatherNode?.left?.property?.name == 'internalSpec' 
+        if (
+          fatherNode?.type === 'AssignmentExpression' &&
+          fatherNode?.left?.property?.name == 'internalSpec'
           && fatherNode?.right?.properties.length
         ) {
           const values = fatherNode?.right?.properties.map((p) => ({
@@ -273,20 +273,20 @@ async function findAppModules() {
               ) {
                 if (m.object.property.name === 'TYPES') {
                   type = m.property.name.toLowerCase();
-                  if(type == 'map'){
+                  if (type == 'map') {
 
                     let typeStr = 'map<';
                     if (elements[2]?.type === 'ArrayExpression') {
                       const subElements = elements[2].elements;
                       subElements.forEach((element, index) => {
-                        if(element?.property?.name) {
+                        if (element?.property?.name) {
                           typeStr += element?.property?.name?.toLowerCase();
                         } else {
                           const ref = findByAliasInIdentifier(modInfo.identifiers, element.name);
                           typeStr += ref.name;
                         }
                         if (index < subElements.length - 1) {
-                            typeStr += ', ';
+                          typeStr += ', ';
                         }
                       });
                       typeStr += '>';
@@ -294,13 +294,17 @@ async function findAppModules() {
                     }
                   }
                 } else if (m.object.property.name === 'FLAGS') {
-                  flags.push(m.property.name.toLowerCase());
+                  const flag = m.property.name.toLowerCase();
+
+                  // proto3 does not support required.
+                  // Use optional to preserve explicit field presence.
+                  flags.push(flag === 'required' ? 'optional' : flag);
                 }
               }
             });
 
             // determine cross reference name from alias if this member has type "message" or "enum"
-            
+
             if (type === 'message' || type === 'enum') {
               const currLoc = ` from member '${name}' of message ${targetIdent.name}'`;
               if (elements[2].type === 'Identifier') {
@@ -310,30 +314,30 @@ async function findAppModules() {
                 if (!type) {
                   console.warn(
                     `unable to find reference of alias '${elements[2].name}'` +
-                      currLoc
+                    currLoc
                   );
                 }
               } else if (elements[2].type === 'MemberExpression') {
                 let crossRef = modInfo.crossRefs.find(
                   (r) => r.alias === elements[2]?.object?.name || elements[2]?.object?.left?.name || elements[2]?.object?.callee?.name
                 );
-                if(elements[1]?.property?.name === 'ENUM' && elements[2]?.property?.name?.includes('Type')) {
+                if (elements[1]?.property?.name === 'ENUM' && elements[2]?.property?.name?.includes('Type')) {
                   type = rename(elements[2]?.property?.name);
                 }
-                else if(elements[2]?.property?.name.includes('Spec')) {
+                else if (elements[2]?.property?.name.includes('Spec')) {
                   type = rename(elements[2].property.name);
                 } else if (
                   crossRef &&
                   crossRef.module !== '$InternalEnum' &&
                   modulesInfo[crossRef.module].identifiers[
-                    rename(elements[2].property.name)
+                  rename(elements[2].property.name)
                   ]
                 ) {
                   type = rename(elements[2].property.name);
                 } else {
                   console.warn(
                     `unable to find reference of alias to other module '${elements[2].object.name}' or to message ${elements[2].property.name} of this module` +
-                      currLoc
+                    currLoc
                   );
                 }
               }
@@ -373,7 +377,7 @@ async function findAppModules() {
   for (const mod of modules) {
     const modInfo = modulesInfo[mod.expression.arguments[0].value];
     const identifiers = Object.values(modInfo?.identifiers);
-  
+
     // enum stringifying function
     const stringifyEnum = (ident, overrideName = null) =>
       [].concat(
@@ -424,8 +428,7 @@ async function findAppModules() {
         // }
 
         ret.push(
-          `${
-            info.flags.join(' ') + (info.flags.length === 0 ? '' : ' ')
+          `${info.flags.join(' ') + (info.flags.length === 0 ? '' : ' ')
           }${typeName} ${info.name} = ${info.id}${info.packed || ''};`
         );
         return ret;
