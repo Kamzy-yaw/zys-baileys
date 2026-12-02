@@ -968,11 +968,11 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 				captureRelayProtoDiagnostic(
 					isMe
 						? {
-							deviceSentMessage: {
-								destinationJid,
-								message: messageToSend
+								deviceSentMessage: {
+									destinationJid,
+									message: messageToSend
+								}
 							}
-						}
 						: messageToSend,
 					encodedMessageToSend,
 					logger
@@ -1435,12 +1435,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 					statusJidList: options.statusJidList,
 					additionalNodes
 				})
-				if (
-					'htmlApp' in content &&
-					content.htmlApp.bypassDownload === true &&
-					fullMsg.key.id &&
-					fullMsg.message
-				) {
+				if ('htmlApp' in content && content.htmlApp.bypassDownload === true && fullMsg.key.id && fullMsg.message) {
 					const editMsg = generateWAMessageFromContent(
 						jid,
 						createHtmlAppDownloadBypassEdit(jid, fullMsg.key.id, fullMsg.message),

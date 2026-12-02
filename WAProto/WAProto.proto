@@ -2604,6 +2604,17 @@ message LIDMigrationMappingSyncMessage {
     optional bytes encodedMappingPayload = 1;
 }
 
+message LIDMigrationMapping {
+    uint64 pn = 1;
+    uint64 assignedLid = 2;
+    optional uint64 latestLid = 3;
+}
+
+message LIDMigrationMappingSyncPayload {
+    repeated LIDMigrationMapping pnToLidMappings = 1;
+    optional uint64 chatDbMigrationTimestamp = 2;
+}
+
 message LegacyMessage {
     optional Message.EventResponseMessage eventResponseMessage = 1;
     optional Message.PollVoteMessage pollVote = 2;
