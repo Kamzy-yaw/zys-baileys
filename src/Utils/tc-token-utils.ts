@@ -1,4 +1,4 @@
-import type { SignalKeyStoreWithTransaction } from '../Types'
+import type { SignalKeyStore } from '../Types'
 import type { BinaryNode } from '../WABinary'
 import {
 	getBinaryNodeChild,
@@ -37,7 +37,7 @@ const TC_TOKEN_NUM_BUCKETS = 4 // ~28-day rolling window
 export const TC_TOKEN_INDEX_KEY = '__index'
 
 /** Read the persisted tctoken JID index and return its entries (never contains the sentinel key itself). */
-export async function readTcTokenIndex(keys: SignalKeyStoreWithTransaction): Promise<string[]> {
+export async function readTcTokenIndex(keys: SignalKeyStore): Promise<string[]> {
 	const data = await keys.get('tctoken', [TC_TOKEN_INDEX_KEY])
 	const entry = data[TC_TOKEN_INDEX_KEY]
 	if (!entry?.token?.length) return []
@@ -52,7 +52,7 @@ export async function readTcTokenIndex(keys: SignalKeyStoreWithTransaction): Pro
 
 /** Build a SignalDataSet fragment that writes the merged index (persisted ∪ added) under the sentinel key. */
 export async function buildMergedTcTokenIndexWrite(
-	keys: SignalKeyStoreWithTransaction,
+	keys: SignalKeyStore,
 	addedJids: Iterable<string>
 ): Promise<{ [TC_TOKEN_INDEX_KEY]: { token: Buffer } }> {
 	const persisted = await readTcTokenIndex(keys)
@@ -122,7 +122,7 @@ type TcTokenParams = {
 	jid: string
 	baseContent?: BinaryNode[]
 	authState: {
-		keys: SignalKeyStoreWithTransaction
+		keys: SignalKeyStore
 	}
 	getLIDForPN: (pn: string) => Promise<string | null>
 }
@@ -170,7 +170,7 @@ export async function buildTcTokenFromJid({
 type StoreTcTokensParams = {
 	result: BinaryNode
 	fallbackJid: string
-	keys: SignalKeyStoreWithTransaction
+	keys: SignalKeyStore
 	getLIDForPN: (pn: string) => Promise<string | null>
 	onNewJidStored?: (jid: string) => void
 }

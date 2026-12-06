@@ -1,0 +1,27 @@
+/** Shared backend-neutral engine capability interfaces. */
+export type {
+	VoipBackendCapabilities,
+	VoipEngineCallbacks,
+	VoipEngineErrorEvent,
+	VoipEngineLifecycleCapability,
+	VoipSignalingCapability,
+	VoipMediaCapability,
+	VoipCallPeerContext,
+	VoipPrivateCallLifecycleCapability,
+	VoipGroupCallCapability,
+	VoipGroupCallContext,
+	VoipAudioFrameFormat,
+	VoipAudioFrame,
+	VoipAudioPlaybackFrame,
+	VoipAudioCaptureDriver,
+	VoipAudioProcessor,
+	VoipAudioCodec,
+	VoipAudioPlaybackDriver,
+	VoipAudioTransport,
+	VoipAudioCallResources,
+	VoipAudioPipelineFactory,
+	VoipReadinessCapability,
+	VoipReadinessReport,
+	VoipBackendCapabilityReport,
+	VoipEngineCapabilityReport
+} from '../types.js'

@@ -14,6 +14,7 @@ const compat = new FlatCompat({
     recommendedConfig: js.configs.recommended,
     allConfig: js.configs.all
 });
+const sourceFiles = ["**/*.{js,mjs,cjs,ts}"];
 
 export default defineConfig([globalIgnores([
     "src/Tests/*",
@@ -27,11 +28,17 @@ export default defineConfig([globalIgnores([
     "**/docs",
     "**/proto-extract",
 ]),
-...base,
+...base.map(config => ({
+    ...config,
+    files: ["**/*.ts"],
+})),
+
 {
+    files: sourceFiles,
+
     extends: [
-      ...compat.extends("plugin:prettier/recommended"),
- 		],
+        ...compat.extends("plugin:prettier/recommended"),
+    ],
 
 
     plugins: {
@@ -39,25 +46,14 @@ export default defineConfig([globalIgnores([
     },
 
     languageOptions: {
-        ecmaVersion: 5,
+        ecmaVersion: "latest",
         sourceType: "module",
-
-        parserOptions: {
-            project: "./tsconfig.json",
-        },
     },
 
     rules: {
         camelcase: "off",
         indent: "off",
 
-        "@typescript-eslint/no-explicit-any": ["warn", {
-            ignoreRestArgs: true,
-        }],
-
-        "@typescript-eslint/no-inferrable-types": ["warn"],
-        "@typescript-eslint/no-redundant-type-constituents": ["warn"],
-        "@typescript-eslint/no-unnecessary-type-assertion": ["warn"],
         "no-restricted-syntax": "off",
         "keyword-spacing": "off",
         "implicit-arrow-linebreak": ["off"],
@@ -67,6 +63,24 @@ export default defineConfig([globalIgnores([
             named: "never",
             asyncArrow: "always",
         }],
+    },
+},
+{
+    files: ["**/*.ts"],
+
+    languageOptions: {
+        parserOptions: {
+            project: path.join(__dirname, "tsconfig.json"),
+        },
+    },
+
+    rules: {
+        "@typescript-eslint/no-explicit-any": ["warn", {
+            ignoreRestArgs: true,
+        }],
+        "@typescript-eslint/no-inferrable-types": ["warn"],
+        "@typescript-eslint/no-redundant-type-constituents": ["warn"],
+        "@typescript-eslint/no-unnecessary-type-assertion": ["warn"],
         "@typescript-eslint/no-floating-promises": "error",
         "@typescript-eslint/no-unused-vars": ["error", {
             caughtErrors: "none",

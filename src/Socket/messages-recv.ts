@@ -1545,6 +1545,18 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 				})
 			])
 		} finally {
+			if (
+				getAllBinaryNodeChildren(node).some(
+					child => child.attrs['call-id'] !== undefined || child.attrs.call_id !== undefined
+				)
+			) {
+				try {
+					ev.emit('call.receipt.raw', node)
+				} catch (error) {
+					logger.error({ err: error }, 'error in call receipt event listener')
+				}
+			}
+
 			await sendMessageAck(node).catch(ackErr => logger.error({ ackErr }, 'failed to ack receipt'))
 		}
 	}
@@ -1838,6 +1850,10 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			}
 
 			ev.emit('call', [call])
+
+			// Forward the original call node to VoIP consumers.
+			// The existing Baileys handler remains responsible for processing and ACK.
+			ev.emit('call.raw', node)
 		} catch (error) {
 			logger.error({ error, node: binaryNodeToString(node) }, 'error in handling call')
 		} finally {
@@ -2064,7 +2080,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			tcTokenIndexTimer = undefined
 			// Best-effort flush — may fail if store is already closed
 			try {
-				void Promise.resolve(flushTcTokenIndex()).catch(() => {})
+				void Promise.resolve(flushTcTokenIndex()).catch(() => { })
 			} catch {
 				/* ignore sync errors */
 			}

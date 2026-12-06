@@ -1,5 +1,10 @@
-import type { VoipCallOptions, VoipClient } from './index.js'
+import type { VoipCall, VoipCallOptions } from './index.js'
 import { MusicStreamSession, type MusicResolverOptions } from './music.js'
+
+interface MusicCallProvider {
+	call(phoneNumber: string, options?: VoipCallOptions): Promise<VoipCall>
+	callGroup(groupJid: string, options?: VoipCallOptions): Promise<VoipCall>
+}
 
 export interface VoipMusicSessionManagerOptions {
 	/** Maximum lifetime for a call. Defaults to two hours. */
@@ -12,7 +17,7 @@ export interface VoipMusicSessionManagerOptions {
 type ActiveSession = {
 	target: string
 	music: MusicStreamSession
-	call: Awaited<ReturnType<VoipClient['call']>>
+	call: VoipCall
 	timer?: NodeJS.Timeout
 }
 
@@ -30,7 +35,7 @@ export class VoipMusicSessionManager {
 	private readonly resolverOptions: MusicResolverOptions
 
 	constructor(
-		private readonly voip: VoipClient,
+		private readonly voip: MusicCallProvider,
 		options: VoipMusicSessionManagerOptions = {}
 	) {
 		this.maxDurationMs = options.maxDurationMs ?? DEFAULT_SESSION_DURATION_MS
@@ -129,7 +134,7 @@ export class VoipMusicSessionManager {
 	private async startSession(
 		target: string,
 		durationMs: number,
-		startCall: () => ReturnType<VoipClient['call']>
+		startCall: () => ReturnType<MusicCallProvider['call']>
 	) {
 		if (this.active || this.starting) {
 			throw new Error(

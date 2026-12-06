@@ -14,7 +14,6 @@ import makeWASocket, {
 	useMultiFileAuthState
 } from '../../../index'
 import { postQrToMockPhone } from './mock-phone'
-
 const DEFAULT_SOCKET_URL = 'wss://127.0.0.1:8080/ws/chat'
 const DEFAULT_ADV_SECRET_KEY = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
 const DEFAULT_TIMEOUT_MS = 30_000
