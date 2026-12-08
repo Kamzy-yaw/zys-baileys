@@ -5815,6 +5815,8 @@ export namespace proto {
         keyId?: (string|null);
         rootKey?: (Uint8Array|null);
         isCurrent?: (boolean|null);
+        createdTimestampMs?: (number|Long|null);
+        keySource?: (proto.GroupRootKey.KeySource|null);
     }
 
     class GroupRootKey implements IGroupRootKey {
@@ -5822,6 +5824,8 @@ export namespace proto {
         public keyId?: (string|null);
         public rootKey?: (Uint8Array|null);
         public isCurrent?: (boolean|null);
+        public createdTimestampMs?: (number|Long|null);
+        public keySource?: (proto.GroupRootKey.KeySource|null);
         public static create(properties?: proto.IGroupRootKey): proto.GroupRootKey;
         public static encode(m: proto.IGroupRootKey, w?: $protobuf.Writer): $protobuf.Writer;
         public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.GroupRootKey;
@@ -5829,6 +5833,15 @@ export namespace proto {
         public static toObject(m: proto.GroupRootKey, o?: $protobuf.IConversionOptions): { [k: string]: any };
         public toJSON(): { [k: string]: any };
         public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace GroupRootKey {
+
+        enum KeySource {
+            UNKNOWN = 0,
+            TRUSTED = 1,
+            MEMBER = 2
+        }
     }
 
     interface IGroupRootKeyRequest {
@@ -5866,7 +5879,6 @@ export namespace proto {
     interface IGroupRootKeyShareEntry {
         groupRootKey?: (Uint8Array|null);
         keyId?: (string|null);
-        expiryTimestampMs?: (number|Long|null);
         createdTimestampMs?: (number|Long|null);
     }
 
@@ -5874,7 +5886,6 @@ export namespace proto {
         constructor(p?: proto.IGroupRootKeyShareEntry);
         public groupRootKey?: (Uint8Array|null);
         public keyId?: (string|null);
-        public expiryTimestampMs?: (number|Long|null);
         public createdTimestampMs?: (number|Long|null);
         public static create(properties?: proto.IGroupRootKeyShareEntry): proto.GroupRootKeyShareEntry;
         public static encode(m: proto.IGroupRootKeyShareEntry, w?: $protobuf.Writer): $protobuf.Writer;
@@ -12555,6 +12566,7 @@ export namespace proto {
         sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
         reportingTokenContentInfo?: (proto.MsgOpaqueData.IReportingTokenContentInfo|null);
         pollShuffleOptions?: (boolean|null);
+        openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
     }
 
     class MsgOpaqueData implements IMsgOpaqueData {
@@ -12624,6 +12636,7 @@ export namespace proto {
         public sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
         public reportingTokenContentInfo?: (proto.MsgOpaqueData.IReportingTokenContentInfo|null);
         public pollShuffleOptions?: (boolean|null);
+        public openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
         public static create(properties?: proto.IMsgOpaqueData): proto.MsgOpaqueData;
         public static encode(m: proto.IMsgOpaqueData, w?: $protobuf.Writer): $protobuf.Writer;
         public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.MsgOpaqueData;
@@ -12763,6 +12776,12 @@ export namespace proto {
                     public static getTypeUrl(typeUrlPrefix?: string): string;
                 }
             }
+        }
+
+        enum OpeningEncryptionNoticeOrigin {
+            UNKNOWN = 0,
+            WEB = 1,
+            OMITTED_HISTORY = 2
         }
 
         enum PollContentType {
