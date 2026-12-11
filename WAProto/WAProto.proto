@@ -1,7 +1,7 @@
 syntax = "proto3";
 package proto;
 
-/// WhatsApp Version: 2.3000.1058350443
+/// WhatsApp Version: 2.3000.1058572051
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -1453,6 +1453,9 @@ message ClientPayload {
             WORK_ANDROID = 39;
             WORK_IOS = 40;
             AUTOMOTIVE = 41;
+            WAIL_ALEXA = 42;
+            WAIL_WAI = 43;
+            WAIL_WINDOWS = 44;
         }
         enum ReleaseChannel {
             RELEASE = 0;
@@ -4444,6 +4447,7 @@ message Message {
         optional LocalChatState localChatState = 1;
         optional WelcomeTrigger welcomeTrigger = 2;
         optional BotAgentMetadata botAgentMetadata = 3;
+        optional uint32 activationVariant = 4;
         enum LocalChatState {
             EMPTY = 0;
             NON_EMPTY = 1;
@@ -5161,6 +5165,7 @@ enum MutationProps {
     SHARED_DEVICE_SECRET_ACTION = 100;
     HATCH_CVM_SECRET_ACTION = 101;
     BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
+    TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
     SHARE_OWN_PN = 10001;
     BUSINESS_BROADCAST_ACTION = 10002;
     AI_THREAD_DELETE_ACTION = 10003;
@@ -5945,6 +5950,7 @@ message SyncActionValue {
     optional SharedDeviceSecretAction sharedDeviceSecretAction = 100;
     optional HatchCVMSecretAction hatchCvmSecretAction = 101;
     optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
+    optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -6645,6 +6651,12 @@ message SyncActionValue {
         optional int64 lastMessageTimestamp = 1;
         optional int64 lastSystemMessageTimestamp = 2;
         repeated SyncActionValue.SyncActionMessage messages = 3;
+    }
+    
+    message TeeClusterAssignmentAction {
+        optional bytes clusterId = 1;
+        optional bytes membershipPublicKey = 2;
+        optional string tier = 3;
     }
     
     message ThreadPinAction {
