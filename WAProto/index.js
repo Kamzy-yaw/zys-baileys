@@ -9875,6 +9875,14 @@ export const proto = $root.proto = (() => {
                     case 97:
                         m.capabilities[i] = 97;
                         break;
+                    case "AI_MUSE_WALLET_SETUP_UR_ENABLED":
+                    case 98:
+                        m.capabilities[i] = 98;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED":
+                    case 99:
+                        m.capabilities[i] = 99;
+                        break;
                     }
                 }
             }
@@ -10012,6 +10020,8 @@ export const proto = $root.proto = (() => {
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
+            values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
+            values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             return values;
         })();
 
@@ -14730,6 +14740,7 @@ export const proto = $root.proto = (() => {
         BotMetadata.prototype.botHistoryShareMetadata = null;
         BotMetadata.prototype.responseStoppedByUser = null;
         BotMetadata.prototype.interjectionMetadata = null;
+        BotMetadata.prototype.responsePartMetadata = null;
         BotMetadata.prototype.internalMetadata = null;
 
         let $oneOfFields;
@@ -14999,6 +15010,12 @@ export const proto = $root.proto = (() => {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_responsePartMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["responsePartMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -15103,6 +15120,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(352).bool(m.responseStoppedByUser);
             if (m.interjectionMetadata != null && Object.hasOwnProperty.call(m, "interjectionMetadata"))
                 $root.proto.BotInterjectionMetadata.encode(m.interjectionMetadata, w.uint32(362).fork(), q + 1).ldelim();
+            if (m.responsePartMetadata != null && Object.hasOwnProperty.call(m, "responsePartMetadata"))
+                $root.proto.BotResponsePartMetadata.encode(m.responsePartMetadata, w.uint32(370).fork(), q + 1).ldelim();
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata"))
                 w.uint32(7994).bytes(m.internalMetadata);
             return w;
@@ -15305,6 +15324,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 45: {
                         m.interjectionMetadata = $root.proto.BotInterjectionMetadata.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 46: {
+                        m.responsePartMetadata = $root.proto.BotResponsePartMetadata.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 case 999: {
@@ -15540,6 +15563,11 @@ export const proto = $root.proto = (() => {
                 if (!$util.isObject(d.interjectionMetadata))
                     throw TypeError(".proto.BotMetadata.interjectionMetadata: object expected");
                 m.interjectionMetadata = $root.proto.BotInterjectionMetadata.fromObject(d.interjectionMetadata, n + 1);
+            }
+            if (d.responsePartMetadata != null) {
+                if (!$util.isObject(d.responsePartMetadata))
+                    throw TypeError(".proto.BotMetadata.responsePartMetadata: object expected");
+                m.responsePartMetadata = $root.proto.BotResponsePartMetadata.fromObject(d.responsePartMetadata, n + 1);
             }
             if (d.internalMetadata != null) {
                 if (typeof d.internalMetadata === "string")
@@ -15777,6 +15805,11 @@ export const proto = $root.proto = (() => {
                 d.interjectionMetadata = $root.proto.BotInterjectionMetadata.toObject(m.interjectionMetadata, o, q + 1);
                 if (o.oneofs)
                     d._interjectionMetadata = "interjectionMetadata";
+            }
+            if (m.responsePartMetadata != null && Object.hasOwnProperty.call(m, "responsePartMetadata")) {
+                d.responsePartMetadata = $root.proto.BotResponsePartMetadata.toObject(m.responsePartMetadata, o, q + 1);
+                if (o.oneofs)
+                    d._responsePartMetadata = "responsePartMetadata";
             }
             if (m.internalMetadata != null && Object.hasOwnProperty.call(m, "internalMetadata")) {
                 d.internalMetadata = o.bytes === String ? $util.base64.encode(m.internalMetadata, 0, m.internalMetadata.length) : o.bytes === Array ? Array.prototype.slice.call(m.internalMetadata) : m.internalMetadata;
@@ -19913,6 +19946,127 @@ export const proto = $root.proto = (() => {
         };
 
         return BotResolvedToolCallMetadata;
+    })();
+
+    proto.BotResponsePartMetadata = (function() {
+
+        function BotResponsePartMetadata(p) {
+            if (p)
+                for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+                    if (p[ks[i]] != null && ks[i] !== "__proto__")
+                        this[ks[i]] = p[ks[i]];
+        }
+
+        BotResponsePartMetadata.prototype.morePartsExpected = null;
+
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotResponsePartMetadata.prototype, "_morePartsExpected", {
+            get: $util.oneOfGetter($oneOfFields = ["morePartsExpected"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        BotResponsePartMetadata.create = function create(properties) {
+            return new BotResponsePartMetadata(properties);
+        };
+
+        BotResponsePartMetadata.encode = function encode(m, w, q) {
+            if (!w)
+                w = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (m.morePartsExpected != null && Object.hasOwnProperty.call(m, "morePartsExpected"))
+                w.uint32(8).bool(m.morePartsExpected);
+            return w;
+        };
+
+        BotResponsePartMetadata.decode = function decode(r, l, e, n) {
+            if (!(r instanceof $Reader))
+                r = $Reader.create(r);
+            if (n === undefined)
+                n = 0;
+            if (n > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var c, m;
+            if (l === undefined)
+                c = r.len;
+            else {
+                c = r.pos + l;
+                if (c > r.len)
+                    throw RangeError("index out of range");
+                l = r.len;
+                r.len = c;
+            }
+            m = new $root.proto.BotResponsePartMetadata();
+            while (r.pos < c) {
+                var t = r.uint32();
+                if (t === e)
+                    break;
+                switch (t >>> 3) {
+                case 1: {
+                        m.morePartsExpected = r.bool();
+                        break;
+                    }
+                default:
+                    r.skipType(t & 7, n);
+                    break;
+                }
+            }
+            if (l !== undefined) {
+                if (r.pos !== c)
+                    throw RangeError("index out of range");
+                r.len = l;
+            }
+            return m;
+        };
+
+        BotResponsePartMetadata.fromObject = function fromObject(d, n) {
+            if (d instanceof $root.proto.BotResponsePartMetadata)
+                return d;
+            if (!$util.isObject(d))
+                throw TypeError(".proto.BotResponsePartMetadata: object expected");
+            if (n === undefined)
+                n = 0;
+            if (n > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            var m = new $root.proto.BotResponsePartMetadata();
+            if (d.morePartsExpected != null) {
+                m.morePartsExpected = Boolean(d.morePartsExpected);
+            }
+            return m;
+        };
+
+        BotResponsePartMetadata.toObject = function toObject(m, o, q) {
+            if (!o)
+                o = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            var d = {};
+            if (m.morePartsExpected != null && Object.hasOwnProperty.call(m, "morePartsExpected")) {
+                d.morePartsExpected = m.morePartsExpected;
+                if (o.oneofs)
+                    d._morePartsExpected = "morePartsExpected";
+            }
+            return d;
+        };
+
+        BotResponsePartMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        BotResponsePartMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.BotResponsePartMetadata";
+        };
+
+        return BotResponsePartMetadata;
     })();
 
     proto.BotSessionMetadata = (function() {
@@ -31429,6 +31583,10 @@ export const proto = $root.proto = (() => {
             case 15:
                 m.pairedMediaType = 15;
                 break;
+            case "AVIF_IMAGE_CHILD":
+            case 16:
+                m.pairedMediaType = 16;
+                break;
             }
             if (d.rankingVersion != null) {
                 m.rankingVersion = d.rankingVersion >>> 0;
@@ -35286,6 +35444,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[13] = "ORIGINAL_VIDEO_CHILD"] = 13;
             values[valuesById[14] = "ORIGINAL_IMAGE_CHILD"] = 14;
             values[valuesById[15] = "STREAMED_HEVC_VIDEO_CHILD"] = 15;
+            values[valuesById[16] = "AVIF_IMAGE_CHILD"] = 16;
             return values;
         })();
 
@@ -101490,6 +101649,10 @@ export const proto = $root.proto = (() => {
             case 25:
                 m.associationType = 25;
                 break;
+            case "AVIF_IMAGE_DUAL_UPLOAD":
+            case 26:
+                m.associationType = 26;
+                break;
             }
             if (d.parentMessageKey != null) {
                 if (!$util.isObject(d.parentMessageKey))
@@ -101567,6 +101730,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[23] = "ORIGINAL_VIDEO_DUAL_UPLOAD"] = 23;
             values[valuesById[24] = "ORIGINAL_IMAGE_DUAL_UPLOAD"] = 24;
             values[valuesById[25] = "STREAMED_HEVC_VIDEO_DUAL_UPLOAD"] = 25;
+            values[valuesById[26] = "AVIF_IMAGE_DUAL_UPLOAD"] = 26;
             return values;
         })();
 
