@@ -13065,6 +13065,7 @@ export namespace proto {
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
         TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
         CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
+        LABEL_SCHEDULE_ACTION = 105,
         SHARE_OWN_PN = 10001,
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003
@@ -15014,6 +15015,7 @@ export namespace proto {
         businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
         teeClusterAssignmentAction?: (proto.SyncActionValue.ITeeClusterAssignmentAction|null);
         channelsFolderChatPreferenceAction?: (proto.SyncActionValue.IChannelsFolderChatPreferenceAction|null);
+        labelScheduleAction?: (proto.SyncActionValue.ILabelScheduleAction|null);
     }
 
     class SyncActionValue implements ISyncActionValue {
@@ -15113,6 +15115,7 @@ export namespace proto {
         public businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
         public teeClusterAssignmentAction?: (proto.SyncActionValue.ITeeClusterAssignmentAction|null);
         public channelsFolderChatPreferenceAction?: (proto.SyncActionValue.IChannelsFolderChatPreferenceAction|null);
+        public labelScheduleAction?: (proto.SyncActionValue.ILabelScheduleAction|null);
         public static create(properties?: proto.ISyncActionValue): proto.SyncActionValue;
         public static encode(m: proto.ISyncActionValue, w?: $protobuf.Writer): $protobuf.Writer;
         public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue;
@@ -16095,6 +16098,55 @@ export namespace proto {
             public static toObject(m: proto.SyncActionValue.LabelReorderingAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
             public toJSON(): { [k: string]: any };
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        interface ILabelScheduleAction {
+            notificationScheduleEnabled?: (boolean|null);
+            windows?: (proto.SyncActionValue.LabelScheduleAction.IScheduleWindow[]|null);
+            muteOutside?: (boolean|null);
+            hideOutside?: (boolean|null);
+            unmutedUntilMs?: (number|Long|null);
+            unhiddenUntilMs?: (number|Long|null);
+        }
+
+        class LabelScheduleAction implements ILabelScheduleAction {
+            constructor(p?: proto.SyncActionValue.ILabelScheduleAction);
+            public notificationScheduleEnabled?: (boolean|null);
+            public windows: proto.SyncActionValue.LabelScheduleAction.IScheduleWindow[];
+            public muteOutside?: (boolean|null);
+            public hideOutside?: (boolean|null);
+            public unmutedUntilMs?: (number|Long|null);
+            public unhiddenUntilMs?: (number|Long|null);
+            public static create(properties?: proto.SyncActionValue.ILabelScheduleAction): proto.SyncActionValue.LabelScheduleAction;
+            public static encode(m: proto.SyncActionValue.ILabelScheduleAction, w?: $protobuf.Writer): $protobuf.Writer;
+            public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.LabelScheduleAction;
+            public static fromObject(d: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction;
+            public static toObject(m: proto.SyncActionValue.LabelScheduleAction, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            public toJSON(): { [k: string]: any };
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace LabelScheduleAction {
+
+            interface IScheduleWindow {
+                days?: (number|null);
+                startMinutes?: (number|null);
+                endMinutes?: (number|null);
+            }
+
+            class ScheduleWindow implements IScheduleWindow {
+                constructor(p?: proto.SyncActionValue.LabelScheduleAction.IScheduleWindow);
+                public days?: (number|null);
+                public startMinutes?: (number|null);
+                public endMinutes?: (number|null);
+                public static create(properties?: proto.SyncActionValue.LabelScheduleAction.IScheduleWindow): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                public static encode(m: proto.SyncActionValue.LabelScheduleAction.IScheduleWindow, w?: $protobuf.Writer): $protobuf.Writer;
+                public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                public static fromObject(d: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                public static toObject(m: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow, o?: $protobuf.IConversionOptions): { [k: string]: any };
+                public toJSON(): { [k: string]: any };
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
         }
 
         interface ILabelSublistAction {
